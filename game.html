@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Coin Flip Game</title>
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        color: white;
+        text-align: center;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0;
+      }
+
+      .game {
+        background: rgba(255, 255, 255, 0.08);
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+        width: 350px;
+        backdrop-filter: blur(10px);
+      }
+
+      h1 {
+        margin-bottom: 20px;
+        font-size: 26px;
+      }
+
+      .coin {
+        font-size: 80px;
+        margin: 20px 0;
+        transition: transform 0.8s;
+      }
+
+      select {
+        padding: 8px 15px;
+        border-radius: 10px;
+        border: none;
+        font-size: 16px;
+        margin: 15px 0;
+      }
+
+      .buttons {
+        margin-top: 20px;
+      }
+
+      button {
+        border: none;
+        padding: 12px 24px;
+        border-radius: 12px;
+        font-size: 16px;
+        margin: 0 10px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .flip {
+        background: #ff9800;
+        color: white;
+      }
+      .flip:hover {
+        background: #e68900;
+      }
+
+      .reset {
+        background: #e74c3c;
+        color: white;
+      }
+      .reset:hover {
+        background: #c0392b;
+      }
+
+      .status {
+        margin-top: 20px;
+        font-size: 18px;
+        font-weight: bold;
+      }
+
+      .spin {
+        transform: rotateY(720deg);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="game">
+      <h1>🪙 Coin Flip Game</h1>
+      <div id="coin" class="coin">🪙</div>
+
+      <select id="pick">
+        <option value="heads">Heads</option>
+        <option value="tails">Tails</option>
+      </select>
+
+      <div class="buttons">
+        <button class="flip" onclick="flip()">Flip Coin</button>
+        <button class="reset" onclick="resetGame()">Reset</button>
+      </div>
+
+      <div id="status" class="status">Pick heads or tails and flip!</div>
+    </div>
+
+    <script>
+      const coin = document.getElementById("coin");
+      const pick = document.getElementById("pick");
+      const status = document.getElementById("status");
+
+      function flip() {
+        let result = Math.random() < 0.5 ? "heads" : "tails";
+
+        let fullSpins = 2 + Math.floor(Math.random() * 3);
+
+        let finalRotation = fullSpins * 360 + (result === "heads" ? 0 : 180);
+
+        coin.style.transform = "rotateY(" + finalRotation + "deg)";
+
+        setTimeout(function () {
+          coin.textContent = result === "heads" ? "🪙" : "⚪";
+
+          if (pick.value === result) {
+            status.textContent = "🎉 You WIN!";
+          } else {
+            status.textContent = "❌ You LOSE!";
+          }
+        }, 1000);
+      }
+
+      function resetGame() {
+        coin.style.transform = "rotateY(0deg)";
+
+        coin.textContent = "🪙";
+
+        status.textContent = "Pick heads or tails and flip!";
+
+        pick.value = "heads";
+      }
+    </script>
+  </body>
+</html>
